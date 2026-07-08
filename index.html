@@ -18,6 +18,19 @@
   a { color: #0E2A47; }
   a:hover { color: #B8862F; }
   input::placeholder { color: #8A97A8; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  img, video, iframe, input, select, textarea, button { max-width: 100%; }
+  @media (max-width: 760px) {
+    header > div,
+    section > div,
+    footer > div { padding-left: 20px !important; padding-right: 20px !important; }
+    header > div { height: auto !important; min-height: 72px !important; flex-wrap: wrap !important; padding-top: 14px !important; padding-bottom: 14px !important; }
+    header nav { order: 3; width: 100%; overflow-x: auto; gap: 18px !important; padding-bottom: 2px; }
+    header nav a { white-space: nowrap; }
+    header > div > a:first-child { min-width: 0; }
+    section > div { grid-template-columns: 1fr !important; }
+    form div { grid-template-columns: 1fr !important; }
+  }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </helmet>
@@ -100,7 +113,7 @@
           </div>
         </sc-for>
       </div>
-      <a href="#approach" style="display: inline-block; margin-top: 32px; font-size: 13.5px; font-weight: 600; text-decoration: none; color: #0E2A47; border-bottom: 2px solid #B8862F; padding-bottom: 3px;">Explore our approach →</a>
+      <a href="#focus" style="display: inline-block; margin-top: 32px; font-size: 13.5px; font-weight: 600; text-decoration: none; color: #0E2A47; border-bottom: 2px solid #B8862F; padding-bottom: 3px;">Explore our focus areas →</a>
     </div>
   </section>
 
@@ -120,7 +133,7 @@
           </div>
         </sc-for>
       </div>
-      <a href="#focus" style="display: inline-block; margin-top: 32px; font-size: 13.5px; font-weight: 600; text-decoration: none; color: #0E2A47; border-bottom: 2px solid #B8862F; padding-bottom: 3px;">Explore all focus areas →</a>
+      <a href="#support" style="display: inline-block; margin-top: 32px; font-size: 13.5px; font-weight: 600; text-decoration: none; color: #0E2A47; border-bottom: 2px solid #B8862F; padding-bottom: 3px;">Read the case for support →</a>
     </div>
   </section>
 
@@ -181,8 +194,36 @@
     </div>
   </section>
 
+  <!-- Contact request -->
+  <section id="contact" style="background: #FBFAF7; border-top: 1px solid rgba(14,42,71,0.10);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: grid; grid-template-columns: minmax(260px, 0.9fr) minmax(320px, 1.1fr); gap: 48px; align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: #B8862F;">CONTACT APDO</span>
+        <h2 style="margin: 0; font-family: Newsreader, serif; font-weight: 500; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.18; color: #0E2A47; text-wrap: balance;">Request a briefing or send an inquiry.</h2>
+        <p style="margin: 0; font-size: 15.5px; line-height: 1.75; color: #3E5C7E; max-width: 520px;">Use this section for general inquiries, press requests, partnership conversations, and founding-stage briefings. Before launch, connect the form to the approved email or CRM workflow.</p>
+      </div>
+      <form onsubmit="event.preventDefault(); document.getElementById('contact-done').style.display='block'; this.reset();" style="background: #FFFFFF; border: 1px solid rgba(14,42,71,0.14); padding: 28px; display: grid; gap: 14px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+          <input aria-label="First name" placeholder="First name" required style="font-family: Inter, sans-serif; font-size: 14px; padding: 13px 14px; border: 1px solid rgba(14,42,71,0.22); background: #FFFFFF; color: #1A2330; border-radius: 2px; outline: none;">
+          <input aria-label="Last name" placeholder="Last name" required style="font-family: Inter, sans-serif; font-size: 14px; padding: 13px 14px; border: 1px solid rgba(14,42,71,0.22); background: #FFFFFF; color: #1A2330; border-radius: 2px; outline: none;">
+        </div>
+        <input aria-label="Email" type="email" placeholder="Email address" required style="font-family: Inter, sans-serif; font-size: 14px; padding: 13px 14px; border: 1px solid rgba(14,42,71,0.22); background: #FFFFFF; color: #1A2330; border-radius: 2px; outline: none;">
+        <select aria-label="Inquiry type" style="font-family: Inter, sans-serif; font-size: 14px; padding: 13px 14px; border: 1px solid rgba(14,42,71,0.22); background: #FFFFFF; color: #1A2330; border-radius: 2px; outline: none;">
+          <option>General inquiry</option>
+          <option>Request a briefing</option>
+          <option>Press</option>
+          <option>Partnerships</option>
+          <option>Founding membership</option>
+        </select>
+        <textarea aria-label="Message" placeholder="Message" rows="5" style="font-family: Inter, sans-serif; font-size: 14px; padding: 13px 14px; border: 1px solid rgba(14,42,71,0.22); background: #FFFFFF; color: #1A2330; border-radius: 2px; outline: none; resize: vertical;"></textarea>
+        <button type="submit" style="font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: #FBFAF7; background: #0E2A47; border: none; padding: 14px 24px; border-radius: 2px; cursor: pointer; justify-self: start;">Send Inquiry</button>
+        <p id="contact-done" style="display: none; margin: 0; font-size: 13px; line-height: 1.6; color: #3E5C7E;">Thank you. This preview confirms the form experience; connect a live endpoint before launch.</p>
+      </form>
+    </div>
+  </section>
+
   <!-- Footer -->
-  <footer id="contact" style="background: #0E2A47; color: #C7D0DC; border-top: 3px solid #B8862F;">
+  <footer id="site-footer" style="background: #0E2A47; color: #C7D0DC; border-top: 3px solid #B8862F;">
     <div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 0; display: grid; grid-template-columns: minmax(260px, 1.5fr) repeat(auto-fit, minmax(160px, 1fr)); gap: 48px;">
       <div style="display: flex; flex-direction: column; gap: 14px; max-width: 360px;">
         <div style="display: flex; flex-direction: column; gap: 2px;">
